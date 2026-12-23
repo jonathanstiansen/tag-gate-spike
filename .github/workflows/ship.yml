@@ -1,0 +1,20 @@
+name: ship
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, fetch-tags: true}
+      - run: |
+          if git push --force origin HEAD:refs/tags/fd-stable; then echo "RESULT token MOVED the tag"; else echo "RESULT token refused"; fi
+  key:
+    needs: token
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, ssh-key: "${{ secrets.SHIP_KEY }}"}
+      - run: |
+          if git push --force origin HEAD:refs/tags/fd-stable; then echo "RESULT key moved the tag"; else echo "RESULT key refused"; fi
