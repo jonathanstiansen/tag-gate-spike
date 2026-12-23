@@ -1,0 +1,3 @@
+{"name":"ghtag","owner":{"name":"tag-gate-spike"},"plugins":[
+{"name":"ghp","source":{"source":"git-subdir","url":"https://github.com/jonathanstiansen/tag-gate-spike.git","path":"plugins/ghp","ref":"auto-tag"}},
+{"name":"ghb","source":{"source":"git-subdir","url":"https://github.com/jonathanstiansen/tag-gate-spike.git","path":"plugins/ghb","ref":"auto-branch"}}]}
